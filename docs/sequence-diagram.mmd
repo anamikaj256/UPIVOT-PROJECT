@@ -1,0 +1,31 @@
+sequenceDiagram
+participant User
+participant Web
+participant API
+participant Google
+participant DB
+
+
+User->>Web: Click "Sign in with Google"
+Web->>API: GET /auth/google (redirect)
+API->>Google: OAuth authorization request
+Google-->>API: callback with code
+API->>Google: exchange code for tokens
+API->>DB: find/create user
+API-->>User: Set httpOnly cookie and redirect back to web
+Web->>API: GET /api/me (cookie sent)
+API-->>Web: user payload
+
+
+%% Drill attempt flow
+User->>Web: Open /drill/:id
+Web->>API: GET /api/drills/:id
+API->>DB: fetch drill document
+DB-->>API: drill data
+API-->>Web: drill JSON (includes questions)
+User->>Web: Submit answers (POST /api/attempts)
+Web->>API: POST /api/attempts (cookie auth)
+API->>API: compute score (keyword matching)
+API->>DB: create attempt record
+API-->>Web: { score, attemptId }
+Web-->>User: display score and add to history

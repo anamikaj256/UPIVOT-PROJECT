@@ -1,0 +1,215 @@
+/* Basic reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f8fafc; /* subtle light background */
+  color: #111827;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* App layout */
+.app {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #111827;
+}
+
+.main {
+  max-width: 64rem; /* similar to max-w-5xl */
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Header / Nav */
+.header {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.nav-container {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-links a {
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.nav-links a:hover {
+  color: #111827;
+}
+
+/* Sign in pill */
+.signin {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+/* Button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+/* Primary/ghost variants used in pages */
+.btn.primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn.ghost {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* Cards */
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  padding: 1rem;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 0.25rem 0;
+}
+
+.card-desc {
+  margin: 0.5rem 0 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* Grid for drill list */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* Small utility text */
+.muted {
+  color: #6b7280;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.success {
+  color: #047857;
+}
+
+/* Form controls */
+.form-stack > * + * {
+  margin-top: 0.75rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.5rem;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
+  font-family: inherit;
+  resize: vertical;
+}
+
+/* Attempts / history list */
+.attempt {
+  background: #ffffff;
+  padding: 0.75rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.attempt .title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.attempt .meta {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+/* small pre block styling */
+pre {
+  background: #f3f4f6;
+  padding: 0.75rem;
+  border-radius: 6px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+  font-size: 0.9rem;
+}
+
+/* small detail summary */
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* tiny helpers */
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.space-x-3 > * + * {
+  margin-left: 0.75rem;
+}

@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+
+  mongo-express:
+    image: mongo-express:latest
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongo
+      - ME_CONFIG_OPTIONS_ENABLE_ADMIN=true
+    depends_on:
+      - mongo
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      # connect to mongo service inside compose network
+      - MONGO_URI=your url
+      # JWT secret, can be provided via .env or env expansion
+      - JWT_SECRET=${JWT_SECRET:-replace_with_secure_secret}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7d}
+      # Google OAuth - provide via .env or your shell
+      - GOOGLE_CLIENT_ID=replace_with_secure_secret
+      - GOOGLE_CLIENT_SECRET=replace_with_secure_secret
+      - GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL:-http://localhost:4000/auth/google/callback}
+    depends_on:
+      - mongo
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "5127:5127"
+    environment:
+      # Frontend should call backend at this base URL (used by Vite env or runtime)
+      - VITE_API_BASE=${VITE_API_BASE:-http://localhost:4000}
+      - PORT=5127
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
